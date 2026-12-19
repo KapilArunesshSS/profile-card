@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Kapil Arunessh S S — Personal Profile</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b1220;
+      --surface: #111b2c;
+      --text: #f2f5fb;
+      --muted: #a9b5c8;
+      --border: #273449;
+      --badge: #172337;
+      --accent: #b49aff;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .28);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #f3f5fa;
+      --surface: #fff;
+      --text: #172033;
+      --muted: #586579;
+      --border: #dce2ec;
+      --badge: #f4f5fa;
+      --accent: #6848cc;
+      --shadow: 0 18px 48px rgba(30, 40, 70, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      padding: 30px 24px 24px;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .eyebrow, .section-label {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.4;
+    }
+    .eyebrow { color: var(--muted); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+    }
+    .switch {
+      width: 46px;
+      height: 26px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .switch::before {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a66bff, #4b78ff);
+      transition: transform .2s ease;
+    }
+    :root[data-theme="light"] .switch::before { transform: translateX(19px); }
+    .switch:focus-visible, .email-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    main { width: 100%; }
+    .profile-card {
+      position: relative;
+      width: min(100%, 880px);
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .banner {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      border-radius: 17px 17px 0 0;
+      background: linear-gradient(115deg, #713fc5 0%, #5355d7 54%, #3979dc 100%);
+    }
+    .banner::before, .banner::after, .circle {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .banner::before { content: ""; width: 230px; height: 230px; right: 15%; top: -145px; }
+    .banner::after { content: ""; width: 300px; height: 300px; right: -75px; bottom: -245px; }
+    .circle-one { width: 132px; height: 132px; left: 40%; top: 96px; }
+    .circle-two { width: 76px; height: 76px; right: 31%; top: 25px; }
+    .quote {
+      position: absolute;
+      z-index: 1;
+      right: 38px;
+      top: 50%;
+      width: min(320px, 48%);
+      margin: 0;
+      color: rgba(255,255,255,.94);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      text-align: right;
+      transform: translateY(-50%);
+    }
+    .avatar {
+      position: absolute;
+      z-index: 2;
+      top: 140px;
+      left: 36px;
+      display: grid;
+      width: 100px;
+      height: 100px;
+      place-items: center;
+      border: 5px solid var(--surface);
+      border-radius: 50%;
+      background: linear-gradient(140deg, #a65cff, #5942c9 65%, #3d65d8);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: .02em;
+      box-shadow: 0 5px 16px rgba(13, 17, 38, .24);
+    }
+    .card-content { padding: 64px 38px 34px; }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 34px); line-height: 1.2; letter-spacing: -.035em; font-weight: 730; }
+    .role { position: relative; margin: 8px 0 20px; color: var(--accent); font-size: 16px; font-weight: 600; line-height: 1.5; }
+    .role::before { content: attr(data-text); display: block; visibility: hidden; }
+    .role-typing { position: absolute; inset: 0 auto auto 0; width: 100%; }
+    .role-typing.is-typing::after { content: ""; display: inline-block; height: 1em; margin-left: 2px; border-right: 2px solid currentColor; vertical-align: -.12em; animation: caret-blink .8s steps(1, end) infinite; }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .description { max-width: 760px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .divider { height: 1px; margin: 26px 0 22px; border: 0; background: var(--border); }
+    .skills-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+    .skills { min-width: 0; }
+    .section-label { margin-bottom: 13px; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 9px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--badge);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .email-button {
+      flex: 0 0 auto;
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: #fff;
+      background: linear-gradient(115deg, #8753e8, #5d51d8 58%, #4b71e8);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+      box-shadow: 0 4px 12px rgba(105, 73, 210, .2);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .email-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(105, 73, 210, .32); filter: brightness(1.06); }
+    .email-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .email-icon { width: 15px; height: 15px; margin-right: 8px; flex: 0 0 auto; }
+    footer { margin: 24px auto 0; color: var(--muted); font-size: 12px; letter-spacing: .03em; text-align: center; }
+    @media (max-width: 700px) {
+      body { padding: 22px 18px 22px; }
+      .topbar { margin-bottom: 24px; }
+      .banner { height: 170px; }
+      .avatar { top: 124px; left: 22px; width: 92px; height: 92px; }
+      .quote { right: 22px; width: 50%; font-size: 14px; }
+      .card-content { padding: 60px 24px 26px; }
+      .skills-row { align-items: stretch; flex-direction: column; gap: 20px; }
+      .email-button { width: 100%; }
+    }
+    @media (max-width: 420px) {
+      body { padding: 18px 14px 20px; }
+      .banner { height: 156px; }
+      .avatar { top: 111px; left: 17px; width: 90px; height: 90px; }
+      .quote { right: 16px; width: 53%; font-size: 13px; }
+      .card-content { padding: 58px 18px 23px; }
+      h1 { font-size: 27px; }
+      .role { font-size: 15px; }
+      .description { font-size: 14px; line-height: 1.75; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <script>
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('profile-theme'); } catch {}
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <p class="eyebrow">PERSONAL PROFILE</p>
+    <div class="theme-toggle">
+      <span id="theme-name">Dark mode</span>
+      <button class="switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to light theme"></button>
+    </div>
+  </header>
+  <main>
+    <article class="profile-card" aria-labelledby="profile-name">
+      <div class="banner" aria-hidden="true">
+        <span class="circle circle-one"></span><span class="circle circle-two"></span>
+        <p class="quote">“The secret of getting ahead is getting started.”</p>
+      </div>
+      <div class="avatar" aria-label="Kapil Arunessh initials">KA</div>
+      <div class="card-content">
+        <h1 id="profile-name">Kapil Arunessh S S</h1>
+        <p class="role" data-text="AI/ML Engineer / Software Developer"><span class="visually-hidden">AI/ML Engineer / Software Developer</span><span class="role-typing" id="role-typing" aria-hidden="true"></span></p>
+        <p class="description">AI/ML Engineer with hands-on experience in Generative AI, machine learning, and backend development. Experienced in building RAG applications, developing predictive models, and creating reliable backend systems. Interested in developing practical AI-powered solutions.</p>
+        <hr class="divider">
+        <div class="skills-row">
+          <section class="skills" aria-labelledby="skills-title">
+            <h2 class="section-label" id="skills-title">TECHNICAL SKILLS</h2>
+            <div class="badges">
+              <span class="badge">Python</span><span class="badge">SQL</span><span class="badge">AI/ML</span>
+            </div>
+          </section>
+          <a class="email-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kapilarunessh2004%40gmail.com" target="_blank" rel="noopener noreferrer"><svg class="email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Email Me</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer>Designed to create · Engineered to solve</footer>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const themeName = document.getElementById('theme-name');
+    function updateThemeControl() {
+      const isLight = document.documentElement.dataset.theme === 'light';
+      toggle.setAttribute('aria-checked', String(isLight));
+      toggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} theme`);
+      themeName.textContent = `${isLight ? 'Light' : 'Dark'} mode`;
+    }
+    updateThemeControl();
+    const roleTyping = document.getElementById('role-typing');
+    if (roleTyping) {
+      const roleText = 'AI/ML Engineer / Software Developer';
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        roleTyping.textContent = roleText;
+      } else {
+        roleTyping.classList.add('is-typing');
+        let roleIndex = 0;
+        const typeNextCharacter = () => {
+          roleTyping.textContent += roleText[roleIndex++];
+          if (roleIndex < roleText.length) setTimeout(typeNextCharacter, 42);
+          else roleTyping.classList.remove('is-typing');
+        };
+        typeNextCharacter();
+      }
+    }
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('profile-theme', next); } catch {}
+      updateThemeControl();
+    });
+  </script>
+</body>
+</html>
